@@ -194,10 +194,14 @@ class BrowserSession:
         context = await self._new_context()
         try:
             if self._opts.cookies:
-                origin = url.split("/", 3)[:3]
-                cookie_url = "/".join(origin)
+                # Playwright forbids combining `url` and `path` on one cookie;
+                # we scope cookies to the target origin via `url`.
+                cookie_origin = "/".join(url.split("/", 3)[:3])
                 await context.add_cookies(
-                    [dict(c, url=cookie_url) for c in self._opts.cookies]
+                    [
+                        {"name": c["name"], "value": c["value"], "url": cookie_origin}
+                        for c in self._opts.cookies
+                    ]
                 )
             page = await context.new_page()
 

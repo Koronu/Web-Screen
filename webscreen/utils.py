@@ -253,7 +253,12 @@ def parse_headers(items: List[str]) -> Dict[str, str]:
 
 
 def parse_cookies(items: List[str]) -> List[Dict[str, str]]:
-    """Parse repeated ``name=value`` strings into Playwright cookie dicts."""
+    """Parse repeated ``name=value`` strings into Playwright cookie dicts.
+
+    Only ``name`` and ``value`` are returned here; the target origin URL is
+    attached at capture time (Playwright rejects cookies carrying both
+    ``url`` and ``path``).
+    """
     cookies: List[Dict[str, str]] = []
     for item in items:
         if "=" not in item:
@@ -266,7 +271,7 @@ def parse_cookies(items: List[str]) -> List[Dict[str, str]]:
             raise ConfigurationError(
                 f"malformed cookie {item!r}", hint="cookie name may not be empty"
             )
-        cookies.append({"name": name, "value": value, "path": "/"})
+        cookies.append({"name": name, "value": value})
     return cookies
 
 
