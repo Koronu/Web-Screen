@@ -84,22 +84,29 @@ class BrowserSession:
                 except PlaywrightError:
                     raise BrowserLaunchError(_first_line(str(exc))) from None
         except BrowserLaunchError:
+            await self._cleanup()
             raise
         except Exception as exc:  # playwright missing, broken install, ...
+            await self._cleanup()
             raise BrowserLaunchError(_first_line(str(exc))) from None
         return self
 
     async def __aexit__(self, *exc_info) -> None:
+        await self._cleanup()
+
+    async def _cleanup(self) -> None:
         if self._browser is not None:
             try:
                 await self._browser.close()
             except Exception:
                 pass
+            self._browser = None
         if self._pw is not None:
             try:
                 await self._pw.stop()
             except Exception:
                 pass
+            self._pw = None
 
     # -- capture ------------------------------------------------------------
 
