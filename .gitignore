@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.tox/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Playwright local installs
+.playwright/
+
+# Tool output
+screenshots/
+*.webscreen.json
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
