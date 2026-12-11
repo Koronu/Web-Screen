@@ -1,0 +1,5 @@
+# One target per line.
+# Lines starting with # and blank lines are ignored.
+https://example.com
+https://github.com/Koronu
+https://www.iana.org/help/example-domains
