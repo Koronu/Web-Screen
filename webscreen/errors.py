@@ -101,12 +101,12 @@ class NavigationError(WebScreenError):
     code = "NAVIGATION_FAILED"
 
     def __init__(self, url: str, status: Optional[int] = None, detail: str = ""):
-        bits = [f"failed to load {url}"]
+        message = f"failed to load {url}"
         if status is not None:
-            bits.append(f"(HTTP {status})")
+            message += f" (HTTP {status})"
         if detail:
-            bits.append(f": {detail}")
-        super().__init__(" ".join(bits))
+            message += f" — {detail}"
+        super().__init__(message)
 
 
 class PageTimeoutError(WebScreenError):
