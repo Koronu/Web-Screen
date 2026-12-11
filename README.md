@@ -13,6 +13,14 @@ list of fifty is captured as a failure entry while the other forty-nine still ge
 
 ---
 
+## Sample output
+
+Captured by Web-Screen itself (`docs/assets/`):
+
+| Viewport (PNG) | Device emulation — iPhone 13 (JPEG) | Full page (JPEG) |
+| --- | --- | --- |
+| ![viewport sample](docs/assets/example-viewport.png) | ![mobile sample](docs/assets/example-mobile-iphone13.jpeg) | ![fullpage sample](docs/assets/iana-fullpage.jpeg) |
+
 ## Features
 
 - **Single or batch targets** — pass URLs on the command line or read them from a file
