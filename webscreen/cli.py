@@ -4,8 +4,8 @@ Exit codes
 ----------
 0  every target captured
 1  partial failure (some targets failed)
-2  total failure (browser missing, all targets failed)
-3  usage / configuration error (bad options, unreadable files)
+2  total failure (all targets failed) or command-line parse error (argparse)
+3  usage / configuration error (bad option values, unreadable files)
 130 interrupted by the user (Ctrl-C)
 """
 
