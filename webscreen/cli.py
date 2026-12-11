@@ -310,6 +310,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     except WebScreenError as exc:  # fatal mid-run (e.g. output dir broken)
         reporter.error(exc)
         return EXIT_FAILED
+    except Exception as exc:  # last-resort guard: never leak a traceback
+        if args.debug:
+            import traceback
+
+            traceback.print_exc()
+            reporter.error(WebScreenError(f"unexpected error: {exc}"))
+        else:
+            reporter.error(
+                WebScreenError(
+                    f"unexpected error: {exc}",
+                    hint="re-run with --debug for a full traceback",
+                )
+            )
+        return EXIT_FAILED
 
     report_path = None
     if args.report:

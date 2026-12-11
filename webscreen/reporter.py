@@ -70,7 +70,7 @@ class Reporter:
             return
         self._out(self.dim(f"  [{index}/{total}] {truncate_text(url, 78)}"))
 
-    def item_retry(self, url: str, attempt: int, reason: str) -> None:
+    def item_retry(self, attempt: int, reason: str) -> None:
         if self.quiet or not self.verbose:
             return
         self._out(self.dim(f"        retry #{attempt}: {truncate_text(reason, 60)}"))
