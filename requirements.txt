@@ -1,0 +1,4 @@
+# Runtime dependency for Web-Screen.
+# After installing, fetch a browser binary with:
+#   python -m playwright install chromium
+playwright>=1.40

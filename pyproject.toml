@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webscreen"
+version = "1.0.0"
+description = "Command-line tool to take screenshots of web pages with robust error handling and rich reporting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Koronu" }]
+keywords = ["screenshot", "cli", "web", "playwright", "browser", "automation", "capture"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Multimedia :: Graphics :: Capture",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "playwright>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+webscreen = "webscreen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Koronu/Web-Screen"
+Repository = "https://github.com/Koronu/Web-Screen"
+Issues = "https://github.com/Koronu/Web-Screen/issues"
+Changelog = "https://github.com/Koronu/Web-Screen/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["webscreen*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
