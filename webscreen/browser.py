@@ -57,6 +57,30 @@ def _first_line(text: str, limit: int = 160) -> str:
     return line[:limit]
 
 
+# Chromium network error codes → plain-English explanations.
+_NET_ERROR_LABELS = (
+    ("net::ERR_NAME_NOT_RESOLVED", "DNS lookup failed"),
+    ("net::ERR_CONNECTION_REFUSED", "connection refused"),
+    ("net::ERR_CONNECTION_TIMED_OUT", "connection timed out"),
+    ("net::ERR_CONNECTION_RESET", "connection reset"),
+    ("net::ERR_CONNECTION_CLOSED", "connection closed"),
+    ("net::ERR_HTTPS_PROTOCOL_ERROR", "TLS/protocol error"),
+    ("net::ERR_CERT_", "certificate error"),
+    ("net::ERR_ACCESS_DENIED", "access denied"),
+    ("net::ERR_PROXY_", "proxy failure"),
+    ("net::ERR_ABORTED", "request aborted"),
+)
+
+
+def _explain_net_error(message: str) -> Optional[str]:
+    for needle, label in _NET_ERROR_LABELS:
+        start = message.find(needle)
+        if start != -1:
+            code = message[start:].split()[0].rstrip("at")
+            return f"{label} [{code}]"
+    return None
+
+
 class BrowserSession:
     """Async context manager wrapping one Chromium instance."""
 
@@ -305,10 +329,11 @@ class BrowserSession:
             if shot.wait_for and shot.wait_for in str(exc):
                 return ElementNotFoundError(shot.wait_for, url)
             return PageTimeoutError(url, shot.timeout_s)
-        if "net::ERR_ABORTED" in message:
-            return NavigationError(url, detail=message)
-        if "net::ERR_TIMED_OUT" in message or "Timeout exceeded" in message:
+        net_explained = _explain_net_error(str(exc))
+        if net_explained:
+            if "TIMED_OUT" in net_explained:
+                return PageTimeoutError(url, shot.timeout_s)
+            return NavigationError(url, detail=net_explained)
+        if "Timeout exceeded" in message:
             return PageTimeoutError(url, shot.timeout_s)
-        if "net::" in message:
-            return NavigationError(url, detail=message)
         return ScreenshotError(f"{url}: {message}")
